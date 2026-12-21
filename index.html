@@ -159,11 +159,11 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="select-spec-diff">Spécialité si différente du secteur (Col. C)</label>
-           <select id="select-spec-diff" class="form-control" onchange="toggleOtherSpec()">
-            <option value="">-- Identique au secteur --</option>
+            <select id="select-spec-diff" class="form-control" onchange="toggleOtherSpec()">
+              <option value="">-- Identique au secteur --</option>
             </select>
             <input type="text" id="input-spec-autre" class="form-control" style="display:none; margin-top:8px;" placeholder="Préciser la spécialité...">
-        </div>
+          </div>
         </div>
 
         <div class="form-group">
@@ -274,7 +274,6 @@
   <div id="sync-status">Prêt</div>
 
   <script>
-    // Coller ici l'URL /exec du déploiement Apps Script d'OverTVO
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjlm2edlfUVoxt_XIMM0qlpafFBbilarOfTg5OopzEgHM-V_uGhAub9q2m_yiEjFfKXw/exec";
 
     const MAPPING = [
@@ -302,6 +301,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       renderSectors();
       renderTvoButtons();
+      populateSpecialitesSelect();
       document.getElementById("input-date").value = new Date().toISOString().slice(0, 10);
       document.getElementById("timestamp-display").innerText =
         "Date du jour : " + new Date().toLocaleDateString("fr-FR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
@@ -388,6 +388,34 @@
       disp.innerText = `+${diff} min`;
     }
 
+    function populateSpecialitesSelect() {
+      const sel = document.getElementById("select-spec-diff");
+      MAPPING.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.sector;
+        opt.innerText = item.sector;
+        sel.appendChild(opt);
+      });
+      const otherOpt = document.createElement("option");
+      otherOpt.value = "__AUTRE__";
+      otherOpt.innerText = "Autre (saisie libre)";
+      sel.appendChild(otherOpt);
+    }
+
+    function toggleOtherSpec() {
+      const sel = document.getElementById("select-spec-diff");
+      const inputAutre = document.getElementById("input-spec-autre");
+      const isOther = sel.value === "__AUTRE__";
+      inputAutre.style.display = isOther ? "block" : "none";
+      if (!isOther) inputAutre.value = "";
+    }
+
+    function getSpecialiteDiffValue() {
+      const selVal = document.getElementById("select-spec-diff").value;
+      if (selVal === "__AUTRE__") return document.getElementById("input-spec-autre").value.trim();
+      return selVal;
+    }
+
     function submitTvoForm(event) {
       event.preventDefault();
       if (!selectedRoom || !selectedTvo || overrunMin === null) {
@@ -429,6 +457,7 @@
           document.getElementById("tvo-form").reset();
           document.getElementById("input-date").value = keepDate;
           document.getElementById("select-releve").value = keepReleve;
+          document.getElementById("input-spec-autre").style.display = "none";
           document.querySelectorAll("#tvo-grid .btn-option").forEach(b => b.classList.remove("selected"));
           selectedTvo = null;
           overrunMin = null;
@@ -499,41 +528,12 @@
 
       document.getElementById("history-tbody").innerHTML = records.slice(0, 40)
         .map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.salle)}</td><td>+${esc(r.depassementMin)} min</td><td>${esc(r.faits)}</td><td>${esc(r.iade)}</td><td>${esc(r.relevePar || "-")}</td></tr>`)
-        .join("") || `<tr><td colspan="5">Aucun dépassement</td></tr>`;
+        .join("") || `<tr><td colspan="6">Aucun dépassement</td></tr>`;
     }
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
-
-    function populateSpecialitesSelect() {
-  const sel = document.getElementById("select-spec-diff");
-  MAPPING.forEach(item => {
-    const opt = document.createElement("option");
-    opt.value = item.sector;
-    opt.innerText = item.sector;
-    sel.appendChild(opt);
-  });
-  const otherOpt = document.createElement("option");
-  otherOpt.value = "__AUTRE__";
-  otherOpt.innerText = "Autre (saisie libre)";
-  sel.appendChild(otherOpt);
-}
-
-function toggleOtherSpec() {
-  const sel = document.getElementById("select-spec-diff");
-  const inputAutre = document.getElementById("input-spec-autre");
-  const isOther = sel.value === "__AUTRE__";
-  inputAutre.style.display = isOther ? "block" : "none";
-  if (!isOther) inputAutre.value = "";
-}
-
-function getSpecialiteDiffValue() {
-  const selVal = document.getElementById("select-spec-diff").value;
-  if (selVal === "__AUTRE__") return document.getElementById("input-spec-autre").value.trim();
-  return selVal;
-}
-
   </script>
 </body>
 </html>
