@@ -553,7 +553,7 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand">
-        <img src="./logo-overtvo.png" alt="Logo OverTVO" class="brand-logo"
+        <img src="./logo-overtvo.png.jpeg" alt="Logo OverTVO" class="brand-logo"
              onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
         <div id="logoFallback" class="brand-fallback">⏱️</div>
         <div>
