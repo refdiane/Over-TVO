@@ -402,7 +402,7 @@
       const formData = new URLSearchParams();
       formData.append("date", document.getElementById("input-date").value);
       formData.append("salle", selectedRoom);
-      formData.append("specialiteDiff", document.getElementById("input-spec-diff").value.trim());
+      formData.append("specialiteDiff", getSpecialiteDiffValue());
       formData.append("faits", document.getElementById("input-faits").value.trim());
       formData.append("chirurgien", document.getElementById("input-chir").value.trim());
       formData.append("mar", document.getElementById("input-mar").value.trim());
