@@ -495,7 +495,7 @@
         .join("") || `<tr><td colspan="3">Aucune donnée</td></tr>`;
 
       document.getElementById("history-tbody").innerHTML = records.slice(0, 40)
-        .map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.salle)}</td><td>+${esc(r.depassementMin)} min</td><td>${esc(r.faits)}</td><td>${esc(r.iade)}</td></tr>`)
+        .map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.salle)}</td><td>+${esc(r.depassementMin)} min</td><td>${esc(r.faits)}</td><td>${esc(r.iade)}</td><td>${esc(r.relevePar || "-")}</td></tr>`)
         .join("") || `<tr><td colspan="5">Aucun dépassement</td></tr>`;
     }
 
