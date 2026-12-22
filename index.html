@@ -88,7 +88,7 @@
     }
     .form-control:focus { outline: none; border-color: var(--secondary-color); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 90px 90px 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 155px 175px 1fr; gap: 10px; }
 
     .overrun-banner {
       background: #fdecea; border: 2px solid var(--primary-color); border-radius: 8px;
@@ -204,19 +204,32 @@
         </div>
 
         <div class="grid-3">
-          <div class="form-group">
-            <label class="form-label" for="input-nom">Nom (1ère init)</label>
-            <input type="text" id="input-nom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="input-prenom">Prénom (1ère init)</label>
-            <input type="text" id="input-prenom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="input-episode">N° épisode </label>
-            <input type="text" id="input-episode" class="form-control" inputmode="numeric" required>
-          </div>
-        </div>
+  <div class="form-group">
+    <label class="form-label" for="input-nom">Nom (1ère init)</label>
+    <input type="text" id="input-nom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="input-prenom">Prénom (1ère init)</label>
+    <input type="text" id="input-prenom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="input-episode">N° épisode (9 chiffres)</label>
+    <input
+      type="text"
+      id="input-episode"
+      class="form-control"
+      inputmode="numeric"
+      maxlength="9"
+      minlength="9"
+      pattern="\d{9}"
+      title="Le numéro d'épisode doit contenir exactement 9 chiffres"
+      placeholder="9 chiffres"
+      required
+      oninput="this.value=this.value.replace(/\D/g,'').slice(0,9)"
+    >
+  </div>
+</div>
+
 
         <div class="grid-2">
           <div class="form-group">
@@ -421,6 +434,11 @@
       if (!selectedRoom || !selectedTvo || overrunMin === null) {
         alert("Sélectionnez un secteur, une salle, une TVO et une heure de sortie valide.");
         return;
+      }
+      const episodeVal = document.getElementById("input-episode").value.trim();
+      if (!/^\d{9}$/.test(episodeVal)) {
+      alert("Le numéro d'épisode doit comporter exactement 9 chiffres.");
+      return;
       }
 
       const btn = document.getElementById("btn-submit");
