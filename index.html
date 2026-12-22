@@ -154,11 +154,11 @@
       <form id="tvo-form" onsubmit="submitTvoForm(event)">
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="input-date">Date (Col. A)</label>
+            <label class="form-label" for="input-date">Date </label>
             <input type="date" id="input-date" class="form-control" required>
           </div>
           <div class="form-group">
-            <label class="form-label" for="select-spec-diff">Spécialité si différente du secteur (Col. C)</label>
+            <label class="form-label" for="select-spec-diff">Spécialité si différente du secteur </label>
             <select id="select-spec-diff" class="form-control" onchange="toggleOtherSpec()">
               <option value="">-- Identique au secteur --</option>
             </select>
@@ -173,43 +173,43 @@
 
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="input-induction">Heure d'induction (Col. G)</label>
+            <label class="form-label" for="input-induction">Heure d'induction </label>
             <input type="time" id="input-induction" class="form-control">
           </div>
           <div class="form-group">
-            <label class="form-label" for="input-sortie">Sortie de salle (Col. H)</label>
+            <label class="form-label" for="input-sortie">Sortie de salle </label>
             <input type="time" id="input-sortie" class="form-control" required oninput="calcOverrun()">
           </div>
         </div>
 
         <div class="overrun-banner">
-          <div class="label">Temps dépassé par rapport à la TVO (Col. I, en minutes)</div>
+          <div class="label">Temps dépassé par rapport à la TVO (en minutes)</div>
           <div class="val" id="overrun-display">-</div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="input-faits">Faits (Col. D)</label>
-          <input type="text" id="input-faits" class="form-control" placeholder="Ex : néphrectomie polykystique TVO 17:00" required>
+          <label class="form-label" for="input-faits">Faits </label>
+          <input type="text" id="input-faits" class="form-control" placeholder="Ex : Chirurgie, Urgences..." required>
         </div>
 
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="input-chir">Chirurgien (Col. E)</label>
+            <label class="form-label" for="input-chir">Chirurgien </label>
             <input type="text" id="input-chir" class="form-control">
           </div>
           <div class="form-group">
-            <label class="form-label" for="input-mar">MAR (Col. F)</label>
+            <label class="form-label" for="input-mar">MAR </label>
             <input type="text" id="input-mar" class="form-control">
           </div>
         </div>
 
         <div class="grid-3">
           <div class="form-group">
-            <label class="form-label" for="input-nom">Nom (J)</label>
+            <label class="form-label" for="input-nom">Nom (1ère initiale)</label>
             <input type="text" id="input-nom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
           </div>
           <div class="form-group">
-            <label class="form-label" for="input-prenom">Prénom (K)</label>
+            <label class="form-label" for="input-prenom">Prénom (1ère initiale)</label>
             <input type="text" id="input-prenom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
           </div>
           <div class="form-group">
@@ -220,13 +220,13 @@
 
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="select-iade">IADE (Col. M)</label>
+            <label class="form-label" for="select-iade">IADE </label>
             <select id="select-iade" class="form-control" required>
               <option value="">Chargement...</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="select-releve">Relevé par IADE (Col. N)</label>
+            <label class="form-label" for="select-releve">Relevé par IADE </label>
             <select id="select-releve" class="form-control" required>
               <option value="">Chargement...</option>
             </select>
