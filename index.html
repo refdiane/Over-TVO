@@ -120,6 +120,32 @@
   </style>
 </head>
 <body>
+  
+  <!-- Modal de connexion OverTVO -->
+<div id="login-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999; padding: 16px;">
+  <div style="background: white; padding: 28px; border-radius: 12px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.25);">
+    <img src="./logo-OverTVO.jpeg" alt="Logo OverTVO" style="width: 76px; height: 76px; border-radius: 10px; object-fit: cover; margin: 0 auto 12px auto; display: block;" onerror="this.style.display='none';">
+    <h2 style="margin: 0; color: #1e293b;">Connexion OverTVO</h2>
+    <p style="color: #64748b; font-size: 0.9rem; margin: 6px 0 18px 0;">Veuillez saisir vos identifiants pour accéder à l'application.</p>
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div style="margin-bottom: 14px; text-align: left;">
+        <label for="auth-id" style="font-size: 0.85rem; font-weight: bold; color: #334155;">Identifiant</label>
+        <input type="text" id="auth-id" required autocomplete="username" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+      <div style="margin-bottom: 14px; text-align: left;">
+        <label for="auth-pass" style="font-size: 0.85rem; font-weight: bold; color: #334155;">Mot de passe</label>
+        <input type="password" id="auth-pass" required autocomplete="current-password" style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+      </div>
+      <div style="margin-bottom: 18px; text-align: left; display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" id="remember-me" checked style="width: 16px; height: 16px;">
+        <label for="remember-me" style="font-size: 0.85rem; color: #475569; cursor: pointer;">Se souvenir de moi</label>
+      </div>
+      <p id="login-error" style="color: #dc2626; font-size: 0.85rem; display: none; margin-bottom: 14px; font-weight: bold;">Identifiant ou mot de passe incorrect.</p>
+      <button type="submit" style="width: 100%; background: #d93829; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 0.95rem; cursor: pointer;">Se connecter</button>
+    </form>
+  </div>
+</div>
+
   <header>
     <img src="./logo-overTVO.png.jpeg" alt="Logo OverTVO" class="app-logo">
     <div>
@@ -552,6 +578,50 @@
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
+const VALID_ID = "CHUnice";
+const VALID_PASS = "2974";
+const OVERTVO_AUTH_KEY = "overtvo_auth";
+
+function checkAuthOnLoad() {
+  if (
+    localStorage.getItem(OVERTVO_AUTH_KEY) === "true" ||
+    sessionStorage.getItem(OVERTVO_AUTH_KEY) === "true"
+  ) {
+    document.getElementById("login-overlay").style.display = "none";
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const expectedToken = btoa(`${VALID_ID}:${VALID_PASS}`);
+  if (params.get("from") === "app-pasteur" && params.get("auth") === expectedToken) {
+    localStorage.setItem(OVERTVO_AUTH_KEY, "true");
+    history.replaceState(null, "", window.location.pathname);
+    document.getElementById("login-overlay").style.display = "none";
+  }
+}
+
+function handleLogin(event) {
+  event.preventDefault();
+  const inputId = document.getElementById("auth-id").value.trim();
+  const inputPass = document.getElementById("auth-pass").value.trim();
+  const remember = document.getElementById("remember-me").checked;
+  const errorMsg = document.getElementById("login-error");
+
+  if (inputId === VALID_ID && inputPass === VALID_PASS) {
+    if (remember) {
+      localStorage.setItem(OVERTVO_AUTH_KEY, "true");
+    } else {
+      sessionStorage.setItem(OVERTVO_AUTH_KEY, "true");
+    }
+    errorMsg.style.display = "none";
+    document.getElementById("login-overlay").style.display = "none";
+  } else {
+    errorMsg.style.display = "block";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", checkAuthOnLoad);
+
   </script>
 </body>
 </html>
