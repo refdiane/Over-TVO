@@ -1,127 +1,115 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OverTVO</title>
-  <link rel="apple-touch-icon" href="./logo-overTVO.png.jpeg">
-  <link rel="icon" type="image/jpeg" href="./logo-overTVO.png.jpeg">
-  <style>
-    :root {
-      --primary-color: #d93829;
-      --primary-dark: #ad271b;
-      --secondary-color: #1b365d;
-      --bg-color: #f4f6f8;
-      --card-bg: #ffffff;
-      --text-color: #2c3e50;
-      --color-green: #2ecc71;
-      --color-orange: #f39c12;
-      --color-red: #d93829;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 75px; }
-
-    header {
-      background-color: var(--primary-color);
-      color: #fff;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-    .app-logo {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 2px solid #fff;
-      background-color: #991b1b;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    }
-    header h1 { font-size: 1.55rem; font-style: italic; font-weight: 900; }
-    header p { font-size: 0.85rem; margin-top: 4px; opacity: 0.95; }
-
-    nav.tabs { display: flex; background: #fff; border-bottom: 2px solid #ddd; }
-    .tab-btn {
-      flex: 1; padding: 13px; border: none; background: none;
-      font-size: 0.98rem; font-weight: bold; color: #7f8c8d;
-      cursor: pointer; border-bottom: 3px solid transparent;
-    }
-    .tab-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
-
-    .tab-content { display: none; padding: 15px; max-width: 900px; margin: 0 auto; }
-    .tab-content.active { display: block; }
-
-    .step-box {
-      background: var(--card-bg); border-radius: 10px; padding: 16px;
-      margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    }
-    .step-title {
-      font-size: 1rem; font-weight: bold; margin-bottom: 12px;
-      text-align: center; background: #eef2f5; padding: 9px;
-      border-radius: 6px; color: var(--secondary-color);
-    }
-    .grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
-    .btn-option {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 12px 8px; border: 2px solid #dce1e7; border-radius: 8px;
-      background: #fff; font-size: 0.92rem; font-weight: bold; cursor: pointer;
-    }
-    .btn-option.selected {
-      border-color: var(--primary-color); background-color: #fdecea; color: var(--primary-color);
-    }
-
-    .room-banner {
-      background: #fff8e7; border: 2px solid var(--color-orange); border-radius: 8px;
-      padding: 12px; margin-bottom: 16px; text-align: center;
-    }
-    .room-banner .label { font-size: 0.8rem; text-transform: uppercase; color: #7f8c8d; font-weight: bold; }
-    .room-banner .value { font-size: 1.25rem; font-weight: 900; color: var(--primary-color); margin-top: 2px; }
-
-    .form-group { margin-bottom: 15px; }
-    .form-label { display: block; font-weight: bold; font-size: 0.92rem; margin-bottom: 6px; }
-    .form-control {
-      width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1;
-      border-radius: 8px; font-size: 0.95rem; background: #fff;
-    }
-    .form-control:focus { outline: none; border-color: var(--secondary-color); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 155px 175px 1fr; gap: 10px; }
-
-    .overrun-banner {
-      background: #fdecea; border: 2px solid var(--primary-color); border-radius: 8px;
-      padding: 12px; text-align: center; margin-bottom: 15px;
-    }
-    .overrun-banner .val { font-size: 1.35rem; font-weight: 900; color: var(--primary-dark); }
-
-    .btn-submit {
-      width: 100%; padding: 14px; background-color: var(--primary-color); color: #fff;
-      border: none; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer;
-    }
-    .btn-submit:disabled { background-color: #95a5a6; cursor: not-allowed; }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .kpi { background: #fff; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-    .kpi strong { display: block; font-size: 1.3rem; color: var(--primary-color); }
-
-    .timestamp-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.88rem; color: #64748b; }
-    .btn-refresh { background: var(--secondary-color); color: #fff; border: none; padding: 7px 13px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    .table-wrapper { overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 14px; }
-    table.synth-table { width: 100%; border-collapse: collapse; min-width: 640px; }
-    table.synth-table th { background: var(--secondary-color); color: #fff; padding: 9px 7px; font-size: 0.82rem; }
-    table.synth-table td { padding: 8px 7px; border: 1px solid #eee; font-size: 0.84rem; text-align: center; }
-
-    #sync-status {
-      position: fixed; bottom: 15px; right: 15px; background: #34495e; color: #fff;
-      padding: 8px 15px; border-radius: 20px; font-size: 0.8rem; z-index: 1000;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OverTVO</title>
+<link rel="apple-touch-icon" href="./logo-overTVO.png.jpeg">
+<link rel="icon" type="image/jpeg" href="./logo-overTVO.png.jpeg">
+<style>
+:root {
+  --primary-color: #d93829;
+  --primary-dark: #ad271b;
+  --secondary-color: #1b365d;
+  --bg-color: #f4f6f8;
+  --card-bg: #ffffff;
+  --text-color: #2c3e50;
+  --color-green: #2ecc71;
+  --color-orange: #f39c12;
+  --color-red: #d93829;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 75px; }
+header {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.app-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #fff;
+  background-color: #991b1b;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+header h1 { font-size: 1.55rem; font-style: italic; font-weight: 900; }
+header p { font-size: 0.85rem; margin-top: 4px; opacity: 0.95; }
+nav.tabs { display: flex; background: #fff; border-bottom: 2px solid #ddd; }
+.tab-btn {
+  flex: 1; padding: 13px; border: none; background: none;
+  font-size: 0.98rem; font-weight: bold; color: #7f8c8d;
+  cursor: pointer; border-bottom: 3px solid transparent;
+}
+.tab-btn.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+.tab-content { display: none; padding: 15px; max-width: 900px; margin: 0 auto; }
+.tab-content.active { display: block; }
+.step-box {
+  background: var(--card-bg); border-radius: 10px; padding: 16px;
+  margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.step-title {
+  font-size: 1rem; font-weight: bold; margin-bottom: 12px;
+  text-align: center; background: #eef2f5; padding: 9px;
+  border-radius: 6px; color: var(--secondary-color);
+}
+.grid-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
+.btn-option {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 12px 8px; border: 2px solid #dce1e7; border-radius: 8px;
+  background: #fff; font-size: 0.92rem; font-weight: bold; cursor: pointer;
+}
+.btn-option.selected {
+  border-color: var(--primary-color); background-color: #fdecea; color: var(--primary-color);
+}
+.room-banner {
+  background: #fff8e7; border: 2px solid var(--color-orange); border-radius: 8px;
+  padding: 12px; margin-bottom: 16px; text-align: center;
+}
+.room-banner .label { font-size: 0.8rem; text-transform: uppercase; color: #7f8c8d; font-weight: bold; }
+.room-banner .value { font-size: 1.25rem; font-weight: 900; color: var(--primary-color); margin-top: 2px; }
+.form-group { margin-bottom: 15px; }
+.form-label { display: block; font-weight: bold; font-size: 0.92rem; margin-bottom: 6px; }
+.form-control {
+  width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1;
+  border-radius: 8px; font-size: 0.95rem; background: #fff;
+}
+.form-control:focus { outline: none; border-color: var(--secondary-color); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: 155px 175px 1fr; gap: 10px; }
+.overrun-banner {
+  background: #fdecea; border: 2px solid var(--primary-color); border-radius: 8px;
+  padding: 12px; text-align: center; margin-bottom: 15px;
+}
+.overrun-banner .val { font-size: 1.35rem; font-weight: 900; color: var(--primary-dark); }
+.btn-submit {
+  width: 100%; padding: 14px; background-color: var(--primary-color); color: #fff;
+  border: none; border-radius: 8px; font-size: 1.05rem; font-weight: bold; cursor: pointer;
+}
+.btn-submit:disabled { background-color: #95a5a6; cursor: not-allowed; }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.kpi { background: #fff; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.kpi strong { display: block; font-size: 1.3rem; color: var(--primary-color); }
+.timestamp-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.88rem; color: #64748b; }
+.btn-refresh { background: var(--secondary-color); color: #fff; border: none; padding: 7px 13px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.table-wrapper { overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 14px; }
+table.synth-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+table.synth-table th { background: var(--secondary-color); color: #fff; padding: 9px 7px; font-size: 0.82rem; }
+table.synth-table td { padding: 8px 7px; border: 1px solid #eee; font-size: 0.84rem; text-align: center; }
+#sync-status {
+  position: fixed; bottom: 15px; right: 15px; background: #34495e; color: #fff;
+  padding: 8px 15px; border-radius: 20px; font-size: 0.8rem; z-index: 1000;
+}
+</style>
 </head>
 <body>
-  
-  <!-- Modal de connexion OverTVO -->
+<!-- Modal de connexion OverTVO -->
 <div id="login-overlay" style="position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999; padding: 16px;">
   <div style="background: white; padding: 28px; border-radius: 12px; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.25);">
     <img src="./logo-overTVO.png.jpeg" alt="Logo OverTVO" style="width: 76px; height: 76px; border-radius: 10px; object-fit: cover; margin: 0 auto 12px auto; display: block;" onerror="this.style.display='none';">
@@ -146,456 +134,208 @@
   </div>
 </div>
 
-  <header>
-    <img src="./logo-overTVO.png.jpeg" alt="Logo OverTVO" class="app-logo">
-    <div>
-      <h1>OverTVO</h1>
-      <p>Traçabilité des dépassements de temps de vacation opératoire (TVO).</p>
+<header>
+  <img src="./logo-overTVO.png.jpeg" alt="Logo OverTVO" class="app-logo">
+  <div>
+    <h1>OverTVO</h1>
+    <p>Traçabilité des dépassements de temps de vacation opératoire (TVO).</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button type="button" class="tab-btn active" id="btn-tab1" onclick="switchTab('tab1')">Saisie TVO</button>
+  <button type="button" class="tab-btn" id="btn-tab2" onclick="switchTab('tab2')">Stats &amp; Historique</button>
+</nav>
+
+<div id="tab1" class="tab-content active">
+  <div class="step-box">
+    <div class="step-title">1. Sélectionnez votre secteur</div>
+    <div class="grid-buttons" id="sectors-grid"></div>
+  </div>
+  <div class="step-box" id="rooms-box" style="display:none;">
+    <div class="step-title">2. Sélectionnez votre salle</div>
+    <div class="grid-buttons" id="rooms-grid"></div>
+  </div>
+  <div class="step-box" id="form-box" style="display:none;">
+    <div class="step-title">3. Renseigner le dépassement TVO</div>
+    <div class="room-banner">
+      <div class="label">Vous enregistrez pour :</div>
+      <div class="value" id="confirm-room-label">-</div>
     </div>
-  </header>
-
-  <nav class="tabs">
-    <button class="tab-btn active" id="btn-tab1" onclick="switchTab('tab1')">Saisie TVO</button>
-    <button class="tab-btn" id="btn-tab2" onclick="switchTab('tab2')">Stats &amp; Historique</button>
-  </nav>
-
-  <div id="tab1" class="tab-content active">
-    <div class="step-box">
-      <div class="step-title">1. Sélectionnez votre secteur</div>
-      <div class="grid-buttons" id="sectors-grid"></div>
-    </div>
-
-    <div class="step-box" id="rooms-box" style="display:none;">
-      <div class="step-title">2. Sélectionnez votre salle</div>
-      <div class="grid-buttons" id="rooms-grid"></div>
-    </div>
-
-    <div class="step-box" id="form-box" style="display:none;">
-      <div class="step-title">3. Renseigner le dépassement TVO</div>
-      <div class="room-banner">
-        <div class="label">Vous enregistrez pour :</div>
-        <div class="value" id="confirm-room-label">-</div>
+    <form id="tvo-form" onsubmit="submitTvoForm(event)">
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="input-date">Date</label>
+          <input type="date" id="input-date" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="select-spec-diff">Spécialité si différente du secteur</label>
+          <select id="select-spec-diff" class="form-control" onchange="toggleOtherSpec()">
+            <option value="">-- Identique au secteur --</option>
+          </select>
+          <input type="text" id="input-spec-autre" class="form-control" style="display:none; margin-top:8px;" placeholder="Préciser la spécialité...">
+        </div>
       </div>
-
-      <form id="tvo-form" onsubmit="submitTvoForm(event)">
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="input-date">Date </label>
-            <input type="date" id="input-date" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="select-spec-diff">Spécialité si différente du secteur </label>
-            <select id="select-spec-diff" class="form-control" onchange="toggleOtherSpec()">
-              <option value="">-- Identique au secteur --</option>
-            </select>
-            <input type="text" id="input-spec-autre" class="form-control" style="display:none; margin-top:8px;" placeholder="Préciser la spécialité...">
-          </div>
-        </div>
-
+      <div class="form-group">
+        <label class="form-label">Heure de fin de TVO prévue</label>
+        <div class="grid-buttons" id="tvo-grid"></div>
+      </div>
+      <div class="grid-2">
         <div class="form-group">
-          <label class="form-label">Heure de fin de TVO prévue</label>
-          <div class="grid-buttons" id="tvo-grid"></div>
+          <label class="form-label" for="input-induction">Heure d'induction</label>
+          <input type="time" id="input-induction" class="form-control">
         </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="input-induction">Heure d'induction </label>
-            <input type="time" id="input-induction" class="form-control">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="input-sortie">Sortie de salle </label>
-            <input type="time" id="input-sortie" class="form-control" required oninput="calcOverrun()">
-          </div>
-        </div>
-
-        <div class="overrun-banner">
-          <div class="label">Temps dépassé par rapport à la TVO (en minutes)</div>
-          <div class="val" id="overrun-display">-</div>
-        </div>
-
         <div class="form-group">
-          <label class="form-label" for="input-faits">Faits </label>
-          <input type="text" id="input-faits" class="form-control" placeholder="Ex : Chirurgie, Urgences..." required>
+          <label class="form-label" for="input-sortie">Sortie de salle</label>
+          <input type="time" id="input-sortie" class="form-control" required oninput="calcOverrun()">
         </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="input-chir">Chirurgien </label>
-            <input type="text" id="input-chir" class="form-control">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="input-mar">MAR </label>
-            <input type="text" id="input-mar" class="form-control">
-          </div>
+      </div>
+      <div class="overrun-banner">
+        <div class="label">Temps dépassé par rapport à la TVO (en minutes)</div>
+        <div class="val" id="overrun-display">-</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="input-faits">Faits</label>
+        <input type="text" id="input-faits" class="form-control" placeholder="Ex: Chirurgie, Urgences..." required>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="input-chir">Chirurgien</label>
+          <input type="text" id="input-chir" class="form-control">
         </div>
-
-        <div class="grid-3">
-  <div class="form-group">
-    <label class="form-label" for="input-nom">Nom (1ère init)</label>
-    <input type="text" id="input-nom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
-  </div>
-  <div class="form-group">
-    <label class="form-label" for="input-prenom">Prénom (1ère init)</label>
-    <input type="text" id="input-prenom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
-  </div>
-  <div class="form-group">
-    <label class="form-label" for="input-episode">N° épisode (9 chiffres)</label>
-    <input
-      type="text"
-      id="input-episode"
-      class="form-control"
-      inputmode="numeric"
-      maxlength="9"
-      minlength="9"
-      pattern="\d{9}"
-      title="Le numéro d'épisode doit contenir exactement 9 chiffres"
-      placeholder="9 chiffres"
-      required
-      oninput="this.value=this.value.replace(/\D/g,'').slice(0,9)"
-    >
+        <div class="form-group">
+          <label class="form-label" for="input-mar">MAR</label>
+          <input type="text" id="input-mar" class="form-control">
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label class="form-label" for="input-nom">Nom (1ère init)</label>
+          <input type="text" id="input-nom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-prenom">Prénom (1ère init)</label>
+          <input type="text" id="input-prenom" class="form-control" maxlength="1" required oninput="this.value=this.value.replace(/[^a-zA-ZÀ-ÿ]/g,'').toUpperCase()">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-episode">N° épisode (9 chiffres)</label>
+          <input
+            type="text"
+            id="input-episode"
+            class="form-control"
+            inputmode="numeric"
+            maxlength="9"
+            minlength="9"
+            pattern="\d{9}"
+            title="Le numéro d'épisode doit contenir exactement 9 chiffres"
+            placeholder="9 chiffres"
+            required
+            oninput="this.value=this.value.replace(/\D/g,'').slice(0,9)"
+          >
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="select-iade">IADE</label>
+          <select id="select-iade" class="form-control" required>
+            <option value="">Chargement...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="select-releve">Relevé par IADE</label>
+          <select id="select-releve" class="form-control">
+            <option value="">Chargement...</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit" id="btn-submit">Enregistrer le dépassement TVO</button>
+    </form>
   </div>
 </div>
 
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="select-iade">IADE </label>
-            <select id="select-iade" class="form-control" required>
-              <option value="">Chargement...</option>
-            </select>
-          </div>
-         <div class="form-group">
-            <label class="form-label" for="select-releve">Relevé par IADE </label>
-            <select id="select-releve" class="form-control">
-              <option value="">Chargement...</option>
-            </select>
-        </div>
-     </div>
-
-        <button type="submit" class="btn-submit" id="btn-submit">Enregistrer le dépassement TVO</button>
-      </form>
+<div id="tab2" class="tab-content">
+  <div class="timestamp-box">
+    <span id="timestamp-display"></span>
+    <button type="button" class="btn-refresh" onclick="fetchSheetData()">Actualiser</button>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><strong id="kpi-count">0</strong><span>Dépassements</span></div>
+    <div class="kpi"><strong id="kpi-min">0</strong><span>Minutes</span></div>
+    <div class="kpi"><strong id="kpi-hours">0h00</strong><span>Heures</span></div>
+  </div>
+  <div class="step-box">
+    <div class="step-title">Statistiques par Secteur / Spécialité</div>
+    <div class="table-wrapper">
+      <table class="synth-table">
+        <thead><tr><th>Secteur / Spécialité</th><th>Cas</th><th>Cumul (min)</th></tr></thead>
+        <tbody id="stats-tbody"></tbody>
+      </table>
     </div>
   </div>
-
-  <div id="tab2" class="tab-content">
-    <div class="timestamp-box">
-      <span id="timestamp-display"></span>
-      <button type="button" class="btn-refresh" onclick="fetchSheetData()">Actualiser</button>
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi"><strong id="kpi-count">0</strong><span>Dépassements</span></div>
-      <div class="kpi"><strong id="kpi-min">0</strong><span>Minutes</span></div>
-      <div class="kpi"><strong id="kpi-hours">0h00</strong><span>Heures</span></div>
-    </div>
-
-    <div class="step-box">
-      <div class="step-title">Statistiques par Secteur / Spécialité</div>
-      <div class="table-wrapper">
-        <table class="synth-table">
-          <thead><tr><th>Secteur / Spécialité</th><th>Cas</th><th>Cumul (min)</th></tr></thead>
-          <tbody id="stats-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="step-box">
-      <div class="step-title">Derniers dépassements</div>
-      <div class="table-wrapper">
-        <table class="synth-table">
-          <thead><tr><th>Date</th><th>Salle</th><th>+TVO</th><th>Faits</th><th>IADE</th><th>Relève</th></tr></thead>
-          <tbody id="history-tbody"></tbody>
-        </table>
-      </div>
+  <div class="step-box">
+    <div class="step-title">Derniers dépassements</div>
+    <div class="table-wrapper">
+      <table class="synth-table">
+        <thead><tr><th>Date</th><th>Salle</th><th>+TVO</th><th>Faits</th><th>IADE</th><th>Relève</th></tr></thead>
+        <tbody id="history-tbody"></tbody>
+      </table>
     </div>
   </div>
+</div>
 
-  <div id="sync-status">Prêt</div>
+<div id="sync-status">Prêt</div>
 
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjlm2edlfUVoxt_XIMM0qlpafFBbilarOfTg5OopzEgHM-V_uGhAub9q2m_yiEjFfKXw/exec";
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjlm2edlfUVoxt_XIMM0qlpafFBbilarOfTg5OopzEgHM-V_uGhAub9q2m_yiEjFfKXw/exec";
+const MAPPING = [
+  { sector: "Neurochir", icon: "🧠", rooms: ["S3", "S4", "S5"] },
+  { sector: "Ophtalmo", icon: "👁️", rooms: ["S6", "S7"] },
+  { sector: "Uro", icon: "🚽", rooms: ["S8", "S9", "S20"] },
+  { sector: "Traumato", icon: "🔨", rooms: ["S10", "S15", "S16"] },
+  { sector: "Ortho", icon: "🦴", rooms: ["S11", "S12", "S13", "S14"] },
+  { sector: "Rép", icon: "👄", rooms: ["S17", "S18", "S19"] },
+  { sector: "Cardio", icon: "🫀", rooms: ["S21", "S22"] },
+  { sector: "Vasculaire", icon: "🩸", rooms: ["S23", "S24", "S25"] },
+  { sector: "Thorax", icon: "🫁", rooms: ["S26", "S27", "S28"] },
+  { sector: "NRI", icon: "☢️", rooms: ["SBiplan", "SMonoplan", "STDM"] }
+];
+const ROOM_TO_SECTOR = {};
+MAPPING.forEach(m => m.rooms.forEach(r => { ROOM_TO_SECTOR[r.toUpperCase()] = m.sector; }));
+const TVO_BUTTONS = ["15:12", "17:00", "17:30", "18:00", "18:30"];
+let selectedSector = null;
+let selectedRoom = null;
+let selectedTvo = null;
+let overrunMin = null;
+let records = [];
 
-    const MAPPING = [
-      { sector: "Neurochir", icon: "🧠", rooms: ["S3", "S4", "S5"] },
-      { sector: "Ophtalmo", icon: "👁️", rooms: ["S6", "S7"] },
-      { sector: "Uro", icon: "🚽", rooms: ["S8", "S9", "S20"] },
-      { sector: "Traumato", icon: "🔨", rooms: ["S10", "S15", "S16"] },
-      { sector: "Ortho", icon: "🦴", rooms: ["S11", "S12", "S13", "S14"] },
-      { sector: "Rép", icon: "👄", rooms: ["S17", "S18", "S19"] },
-      { sector: "Cardio", icon: "🫀", rooms: ["S21", "S22"] },
-      { sector: "Vasculaire", icon: "🩸", rooms: ["S23", "S24", "S25"] },
-      { sector: "Thorax", icon: "🫁", rooms: ["S26", "S27", "S28"] },
-      { sector: "NRI", icon: "☢️", rooms: ["SBiplan", "SMonoplan", "STDM"] }
-    ];
-    const ROOM_TO_SECTOR = {};
-    MAPPING.forEach(m => m.rooms.forEach(r => ROOM_TO_SECTOR[r.toUpperCase()] = m.sector));
-
-    const TVO_BUTTONS = ["15:12", "17:00", "17:30", "18:00", "18:30"];
-    let selectedSector = null;
-    let selectedRoom = null;
-    let selectedTvo = null;
-    let overrunMin = null;
-    let records = [];
-
-    document.addEventListener("DOMContentLoaded", () => {
-      renderSectors();
-      renderTvoButtons();
-      populateSpecialitesSelect();
-      document.getElementById("input-date").value = new Date().toISOString().slice(0, 10);
-      document.getElementById("timestamp-display").innerText =
-        "Date du jour : " + new Date().toLocaleDateString("fr-FR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-      fetchSheetData();
-    });
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
-      document.getElementById("btn-" + tabId).classList.add("active");
-      document.getElementById(tabId).classList.add("active");
-      if (tabId === "tab2") fetchSheetData();
-    }
-
-    function renderSectors() {
-      const grid = document.getElementById("sectors-grid");
-      grid.innerHTML = "";
-      MAPPING.forEach(item => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-option";
-        btn.innerText = `${item.sector} ${item.icon}`;
-        btn.onclick = () => selectSector(item, btn);
-        grid.appendChild(btn);
-      });
-    }
-
-    function selectSector(item, btn) {
-      document.querySelectorAll("#sectors-grid .btn-option").forEach(b => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      selectedSector = item;
-      selectedRoom = null;
-      document.getElementById("form-box").style.display = "none";
-
-      const grid = document.getElementById("rooms-grid");
-      grid.innerHTML = "";
-      item.rooms.forEach(room => {
-        const rBtn = document.createElement("button");
-        rBtn.type = "button";
-        rBtn.className = "btn-option";
-        rBtn.innerText = room;
-        rBtn.onclick = () => selectRoom(room, rBtn);
-        grid.appendChild(rBtn);
-      });
-      document.getElementById("rooms-box").style.display = "block";
-    }
-
-    function selectRoom(room, btn) {
-      document.querySelectorAll("#rooms-grid .btn-option").forEach(b => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      selectedRoom = room;
-      document.getElementById("confirm-room-label").innerText = `${room} - Secteur ${selectedSector.sector}`;
-      document.getElementById("form-box").style.display = "block";
-    }
-
-    function renderTvoButtons() {
-      const grid = document.getElementById("tvo-grid");
-      grid.innerHTML = "";
-      TVO_BUTTONS.forEach(t => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-option";
-        btn.innerText = t.replace(":", "h");
-        btn.onclick = () => {
-          document.querySelectorAll("#tvo-grid .btn-option").forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
-          selectedTvo = t;
-          calcOverrun();
-        };
-        grid.appendChild(btn);
-      });
-    }
-
-    function calcOverrun() {
-      const sortie = document.getElementById("input-sortie").value;
-      const disp = document.getElementById("overrun-display");
-      if (!selectedTvo || !sortie) { overrunMin = null; disp.innerText = "-"; return; }
-      const [th, tm] = selectedTvo.split(":").map(Number);
-      const [sh, sm] = sortie.split(":").map(Number);
-      let diff = (sh * 60 + sm) - (th * 60 + tm);
-      if (diff < -360) diff += 1440;
-      if (diff <= 0) { overrunMin = null; disp.innerText = "Aucun"; return; }
-      overrunMin = diff;
-      disp.innerText = `+${diff} min`;
-    }
-
-    function populateSpecialitesSelect() {
-      const sel = document.getElementById("select-spec-diff");
-      MAPPING.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.sector;
-        opt.innerText = item.sector;
-        sel.appendChild(opt);
-      });
-      const otherOpt = document.createElement("option");
-      otherOpt.value = "__AUTRE__";
-      otherOpt.innerText = "Autre (saisie libre)";
-      sel.appendChild(otherOpt);
-    }
-
-    function toggleOtherSpec() {
-      const sel = document.getElementById("select-spec-diff");
-      const inputAutre = document.getElementById("input-spec-autre");
-      const isOther = sel.value === "__AUTRE__";
-      inputAutre.style.display = isOther ? "block" : "none";
-      if (!isOther) inputAutre.value = "";
-    }
-
-    function getSpecialiteDiffValue() {
-      const selVal = document.getElementById("select-spec-diff").value;
-      if (selVal === "__AUTRE__") return document.getElementById("input-spec-autre").value.trim();
-      return selVal;
-    }
-
-    function submitTvoForm(event) {
-      event.preventDefault();
-      if (!selectedRoom || !selectedTvo || overrunMin === null) {
-        alert("Sélectionnez un secteur, une salle, une TVO et une heure de sortie valide.");
-        return;
-      }
-      const episodeVal = document.getElementById("input-episode").value.trim();
-      if (!/^\d{9}$/.test(episodeVal)) {
-      alert("Le numéro d'épisode doit comporter exactement 9 chiffres.");
-      return;
-      }
-
-      const btn = document.getElementById("btn-submit");
-      btn.disabled = true;
-      document.getElementById("sync-status").innerText = "Enregistrement...";
-
-      const formData = new URLSearchParams();
-      formData.append("date", document.getElementById("input-date").value);
-      formData.append("salle", selectedRoom);
-      formData.append("specialiteDiff", getSpecialiteDiffValue());
-      formData.append("faits", document.getElementById("input-faits").value.trim());
-      formData.append("chirurgien", document.getElementById("input-chir").value.trim());
-      formData.append("mar", document.getElementById("input-mar").value.trim());
-      formData.append("induction", document.getElementById("input-induction").value);
-      formData.append("sortie", document.getElementById("input-sortie").value);
-      formData.append("depassementMin", String(overrunMin));
-      formData.append("initNom", document.getElementById("input-nom").value.trim());
-      formData.append("initPrenom", document.getElementById("input-prenom").value.trim());
-      formData.append("episode", document.getElementById("input-episode").value.trim());
-      formData.append("iade", document.getElementById("select-iade").value);
-      formData.append("relevePar", document.getElementById("select-releve").value);
-
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: formData.toString()
-      })
-        .then(() => {
-          document.getElementById("sync-status").innerText = `Enregistré (${selectedRoom})`;
-          alert(`Dépassement enregistré (+${overrunMin} min en ${selectedRoom}).`);
-          const keepReleve = document.getElementById("select-releve").value;
-          const keepDate = document.getElementById("input-date").value;
-          document.getElementById("tvo-form").reset();
-          document.getElementById("input-date").value = keepDate;
-          document.getElementById("select-releve").value = keepReleve;
-          document.getElementById("input-spec-autre").style.display = "none";
-          document.querySelectorAll("#tvo-grid .btn-option").forEach(b => b.classList.remove("selected"));
-          selectedTvo = null;
-          overrunMin = null;
-          document.getElementById("overrun-display").innerText = "-";
-          setTimeout(fetchSheetData, 1500);
-        })
-        .catch(() => {
-          document.getElementById("sync-status").innerText = "Erreur réseau";
-          alert("Erreur réseau lors de l'enregistrement.");
-        })
-        .finally(() => { btn.disabled = false; });
-    }
-
-    function fetchSheetData() {
-      if (!SCRIPT_URL || SCRIPT_URL.startsWith("VOTRE_URL")) {
-        document.getElementById("sync-status").innerText = "URL Script à configurer";
-        return;
-      }
-      document.getElementById("sync-status").innerText = "Synchronisation...";
-      fetch(SCRIPT_URL)
-        .then(r => r.json())
-        .then(data => {
-          if (data.iadeList) {
-            populateSelect("select-iade", data.iadeList, "-- Sélectionner l'IADE --");
-            populateSelect("select-releve", data.iadeList, "-- Relevé par IADE --");
-          }
-          records = data.records || [];
-          renderStatsAndHistory();
-          document.getElementById("sync-status").innerText = "À jour";
-        })
-        .catch(() => {
-          document.getElementById("sync-status").innerText = "Hors ligne";
-        });
-    }
-
-    function populateSelect(id, items, placeholder) {
-      const sel = document.getElementById(id);
-      const prev = sel.value;
-      sel.innerHTML = `<option value="">${placeholder}</option>`;
-      items.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item;
-        opt.innerText = item;
-        sel.appendChild(opt);
-      });
-      if (prev && items.includes(prev)) sel.value = prev;
-    }
-
-    function renderStatsAndHistory() {
-      const totalMin = records.reduce((s, r) => s + (Number(r.depassementMin) || 0), 0);
-      document.getElementById("kpi-count").innerText = records.length;
-      document.getElementById("kpi-min").innerText = totalMin;
-      document.getElementById("kpi-hours").innerText =
-        `${Math.floor(totalMin / 60)}h${String(totalMin % 60).padStart(2, "0")}`;
-
-      const agg = {};
-      records.forEach(r => {
-        const key = r.specialiteDiff || ROOM_TO_SECTOR[(r.salle || "").toUpperCase()] || "Autre";
-        if (!agg[key]) agg[key] = { n: 0, min: 0 };
-        agg[key].n += 1;
-        agg[key].min += (Number(r.depassementMin) || 0);
-      });
-
-      document.getElementById("stats-tbody").innerHTML = Object.entries(agg)
-        .sort((a, b) => b[1].min - a[1].min)
-        .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.min}</td></tr>`)
-        .join("") || `<tr><td colspan="3">Aucune donnée</td></tr>`;
-
-      document.getElementById("history-tbody").innerHTML = records.slice(0, 40)
-        .map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.salle)}</td><td>+${esc(r.depassementMin)} min</td><td>${esc(r.faits)}</td><td>${esc(r.iade)}</td><td>${esc(r.relevePar || "-")}</td></tr>`)
-        .join("") || `<tr><td colspan="6">Aucun dépassement</td></tr>`;
-    }
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
 const VALID_ID = "CHUnice";
 const VALID_PASS = "2974";
 const OVERTVO_AUTH_KEY = "overtvo_auth";
 
+function applyPortalAuth(authStorageKey, validId, validPass, overlayId = "login-overlay") {
+  if (localStorage.getItem(authStorageKey) === "true") {
+    const overlay = document.getElementById(overlayId);
+    if (overlay) overlay.style.display = "none";
+    return true;
+  }
+  const params = new URLSearchParams(window.location.search);
+  const expectedToken = btoa(`${validId}:${validPass}`);
+  if (params.get("from") === "app-pasteur" && params.get("auth") === expectedToken) {
+    localStorage.setItem(authStorageKey, "true");
+    history.replaceState(null, "", window.location.pathname);
+    const overlay = document.getElementById(overlayId);
+    if (overlay) overlay.style.display = "none";
+    return true;
+  }
+  return false;
+}
+
 function checkAuthOnLoad() {
+  if (applyPortalAuth(OVERTVO_AUTH_KEY, VALID_ID, VALID_PASS, "login-overlay")) return;
   if (
     localStorage.getItem(OVERTVO_AUTH_KEY) === "true" ||
     sessionStorage.getItem(OVERTVO_AUTH_KEY) === "true"
   ) {
-    document.getElementById("login-overlay").style.display = "none";
-    return;
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const expectedToken = btoa(`${VALID_ID}:${VALID_PASS}`);
-  if (params.get("from") === "app-pasteur" && params.get("auth") === expectedToken) {
-    localStorage.setItem(OVERTVO_AUTH_KEY, "true");
-    history.replaceState(null, "", window.location.pathname);
     document.getElementById("login-overlay").style.display = "none";
   }
 }
@@ -606,7 +346,6 @@ function handleLogin(event) {
   const inputPass = document.getElementById("auth-pass").value.trim();
   const remember = document.getElementById("remember-me").checked;
   const errorMsg = document.getElementById("login-error");
-
   if (inputId === VALID_ID && inputPass === VALID_PASS) {
     if (remember) {
       localStorage.setItem(OVERTVO_AUTH_KEY, "true");
@@ -620,11 +359,251 @@ function handleLogin(event) {
   }
 }
 
-document.addEventListener("DOMContentLoaded", checkAuthOnLoad);
-document.addEventListener("DOMContentLoaded", () => {
-  applyPortalAuth("overtvo_auth", "CHUnice", "2974");
-});
+function switchTab(tabId) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active"));
+  document.getElementById("btn-" + tabId).classList.add("active");
+  document.getElementById(tabId).classList.add("active");
+  if (tabId === "tab2") fetchSheetData();
+}
 
-  </script>
+function renderSectors() {
+  const grid = document.getElementById("sectors-grid");
+  grid.innerHTML = "";
+  MAPPING.forEach(item => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-option";
+    btn.innerText = item.icon ? `${item.sector} ${item.icon}` : item.sector;
+    btn.onclick = () => selectSector(item, btn);
+    grid.appendChild(btn);
+  });
+}
+
+function selectSector(item, btn) {
+  document.querySelectorAll("#sectors-grid .btn-option").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  selectedSector = item;
+  selectedRoom = null;
+  document.getElementById("form-box").style.display = "none";
+  const grid = document.getElementById("rooms-grid");
+  grid.innerHTML = "";
+  item.rooms.forEach(room => {
+    const rBtn = document.createElement("button");
+    rBtn.type = "button";
+    rBtn.className = "btn-option";
+    rBtn.innerText = room;
+    rBtn.onclick = () => selectRoom(room, rBtn);
+    grid.appendChild(rBtn);
+  });
+  document.getElementById("rooms-box").style.display = "block";
+}
+
+function selectRoom(room, btn) {
+  document.querySelectorAll("#rooms-grid .btn-option").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  selectedRoom = room;
+  document.getElementById("confirm-room-label").innerText = `${room} - Secteur ${selectedSector.sector}`;
+  document.getElementById("form-box").style.display = "block";
+}
+
+function renderTvoButtons() {
+  const grid = document.getElementById("tvo-grid");
+  grid.innerHTML = "";
+  TVO_BUTTONS.forEach(t => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-option";
+    btn.innerText = t.replace(":", "h");
+    btn.onclick = () => {
+      document.querySelectorAll("#tvo-grid .btn-option").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedTvo = t;
+      calcOverrun();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function calcOverrun() {
+  const sortie = document.getElementById("input-sortie").value;
+  const disp = document.getElementById("overrun-display");
+  if (!selectedTvo || !sortie) {
+    overrunMin = null;
+    disp.innerText = "-";
+    return;
+  }
+  const [th, tm] = selectedTvo.split(":").map(Number);
+  const [sh, sm] = sortie.split(":").map(Number);
+  let diff = (sh * 60 + sm) - (th * 60 + tm);
+  if (diff < -360) diff += 1440;
+  if (diff <= 0) {
+    overrunMin = null;
+    disp.innerText = "Aucun";
+    return;
+  }
+  overrunMin = diff;
+  disp.innerText = `+${diff} min`;
+}
+
+function populateSpecialitesSelect() {
+  const sel = document.getElementById("select-spec-diff");
+  MAPPING.forEach(item => {
+    const opt = document.createElement("option");
+    opt.value = item.sector;
+    opt.innerText = item.sector;
+    sel.appendChild(opt);
+  });
+  const otherOpt = document.createElement("option");
+  otherOpt.value = "_AUTRE_";
+  otherOpt.innerText = "Autre (saisie libre)";
+  sel.appendChild(otherOpt);
+}
+
+function toggleOtherSpec() {
+  const sel = document.getElementById("select-spec-diff");
+  const inputAutre = document.getElementById("input-spec-autre");
+  const isOther = sel.value === "_AUTRE_";
+  inputAutre.style.display = isOther ? "block" : "none";
+  if (!isOther) inputAutre.value = "";
+}
+
+function getSpecialiteDiffValue() {
+  const selVal = document.getElementById("select-spec-diff").value;
+  if (selVal === "_AUTRE_") return document.getElementById("input-spec-autre").value.trim();
+  return selVal;
+}
+
+function submitTvoForm(event) {
+  event.preventDefault();
+  if (!selectedRoom || !selectedTvo || overrunMin === null) {
+    alert("Sélectionnez un secteur, une salle, une TVO et une heure de sortie valide.");
+    return;
+  }
+  const episodeVal = document.getElementById("input-episode").value.trim();
+  if (!/^\d{9}$/.test(episodeVal)) {
+    alert("Le numéro d'épisode doit comporter exactement 9 chiffres.");
+    return;
+  }
+  const btn = document.getElementById("btn-submit");
+  btn.disabled = true;
+  document.getElementById("sync-status").innerText = "Enregistrement...";
+  const formData = new URLSearchParams();
+  formData.append("date", document.getElementById("input-date").value);
+  formData.append("salle", selectedRoom);
+  formData.append("specialiteDiff", getSpecialiteDiffValue());
+  formData.append("faits", document.getElementById("input-faits").value.trim());
+  formData.append("chirurgien", document.getElementById("input-chir").value.trim());
+  formData.append("mar", document.getElementById("input-mar").value.trim());
+  formData.append("induction", document.getElementById("input-induction").value);
+  formData.append("sortie", document.getElementById("input-sortie").value);
+  formData.append("depassementMin", String(overrunMin));
+  formData.append("initNom", document.getElementById("input-nom").value.trim());
+  formData.append("initPrenom", document.getElementById("input-prenom").value.trim());
+  formData.append("episode", episodeVal);
+  formData.append("iade", document.getElementById("select-iade").value);
+  formData.append("relevePar", document.getElementById("select-releve").value);
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: formData.toString()
+  })
+    .then(() => {
+      document.getElementById("sync-status").innerText = `Enregistré (${selectedRoom})`;
+      alert(`Dépassement enregistré (+${overrunMin} min en ${selectedRoom}).`);
+      const keepReleve = document.getElementById("select-releve").value;
+      const keepDate = document.getElementById("input-date").value;
+      document.getElementById("tvo-form").reset();
+      document.getElementById("input-date").value = keepDate;
+      document.getElementById("select-releve").value = keepReleve;
+      document.getElementById("input-spec-autre").style.display = "none";
+      document.querySelectorAll("#tvo-grid .btn-option").forEach(b => b.classList.remove("selected"));
+      selectedTvo = null;
+      overrunMin = null;
+      document.getElementById("overrun-display").innerText = "-";
+      setTimeout(fetchSheetData, 1500);
+    })
+    .catch(() => {
+      document.getElementById("sync-status").innerText = "Erreur réseau";
+      alert("Erreur réseau lors de l'enregistrement.");
+    })
+    .finally(() => { btn.disabled = false; });
+}
+
+function fetchSheetData() {
+  if (!SCRIPT_URL || SCRIPT_URL.startsWith("VOTRE_URL")) {
+    document.getElementById("sync-status").innerText = "URL Script à configurer";
+    return;
+  }
+  document.getElementById("sync-status").innerText = "Synchronisation...";
+  fetch(SCRIPT_URL)
+    .then(r => r.json())
+    .then(data => {
+      if (data.iadeList) {
+        populateSelect("select-iade", data.iadeList, "-- Sélectionner l'IADE --");
+        populateSelect("select-releve", data.iadeList, "-- Relevé par IADE --");
+      }
+      records = data.records || [];
+      renderStatsAndHistory();
+      document.getElementById("sync-status").innerText = "À jour";
+    })
+    .catch(() => {
+      document.getElementById("sync-status").innerText = "Hors ligne";
+    });
+}
+
+function populateSelect(id, items, placeholder) {
+  const sel = document.getElementById(id);
+  const prev = sel.value;
+  sel.innerHTML = `<option value="">${placeholder}</option>`;
+  items.forEach(item => {
+    const opt = document.createElement("option");
+    opt.value = item;
+    opt.innerText = item;
+    sel.appendChild(opt);
+  });
+  if (prev && items.includes(prev)) sel.value = prev;
+}
+
+function renderStatsAndHistory() {
+  const totalMin = records.reduce((s, r) => s + (Number(r.depassementMin) || 0), 0);
+  document.getElementById("kpi-count").innerText = records.length;
+  document.getElementById("kpi-min").innerText = totalMin;
+  document.getElementById("kpi-hours").innerText =
+    `${Math.floor(totalMin / 60)}h${String(totalMin % 60).padStart(2, "0")}`;
+  const agg = {};
+  records.forEach(r => {
+    const key = r.specialiteDiff || ROOM_TO_SECTOR[(r.salle || "").toUpperCase()] || "Autre";
+    if (!agg[key]) agg[key] = { n: 0, min: 0 };
+    agg[key].n += 1;
+    agg[key].min += (Number(r.depassementMin) || 0);
+  });
+  document.getElementById("stats-tbody").innerHTML = Object.entries(agg)
+    .sort((a, b) => b[1].min - a[1].min)
+    .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.min}</td></tr>`)
+    .join("") || `<tr><td colspan="3">Aucune donnée</td></tr>`;
+  document.getElementById("history-tbody").innerHTML = records.slice(0, 40)
+    .map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.salle)}</td><td>+${esc(r.depassementMin)} min</td><td>${esc(r.faits)}</td><td>${esc(r.iade)}</td><td>${esc(r.relevePar || "-")}</td></tr>`)
+    .join("") || `<tr><td colspan="6">Aucun dépassement</td></tr>`;
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  checkAuthOnLoad();
+  renderSectors();
+  renderTvoButtons();
+  populateSpecialitesSelect();
+  document.getElementById("input-date").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("timestamp-display").innerText =
+    "Date du jour : " + new Date().toLocaleDateString("fr-FR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  fetchSheetData();
+});
+</script>
 </body>
 </html>
